@@ -261,9 +261,7 @@
       height: 100%; border-radius: 100px; width: 0;
       background: linear-gradient(90deg, var(--green), #4ade80);
       box-shadow: 0 0 12px rgba(2,169,92,.5);
-      animation: fillbar 2.2s ease-out .5s forwards;
     }
-    @keyframes fillbar { to { width: 18%; } }
     .progress-meta { display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted); }
     .progress-meta strong { color: #4ade80; }
     .donate-btn {
@@ -313,6 +311,86 @@
     .footer-note { margin-top: .4rem; font-size: .78rem; }
     .disclaimer { margin-top: 1.5rem; font-size: .72rem; color: rgba(126,151,191,.4); max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.65; }
 
+    /* ─── FEES RAISED COUNTER ─── */
+    .raised-box {
+      max-width: 700px; margin: 0 auto 3rem;
+      background: linear-gradient(135deg, rgba(240,192,64,.07), rgba(200,150,20,.03));
+      border: 1px solid rgba(240,192,64,.25); border-radius: 20px;
+      padding: 2.4rem 2rem; text-align: center;
+      box-shadow: 0 0 60px rgba(240,192,64,.07);
+    }
+    .raised-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .7rem;
+    }
+    .raised-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 900; color: #fff;
+      text-shadow: 0 0 40px rgba(240,192,64,.3);
+      line-height: 1;
+    }
+    .raised-amount span { color: var(--gold2); }
+    .raised-sub {
+      font-size: .88rem; color: var(--muted); margin-top: .6rem;
+    }
+    .raised-sub strong { color: #4ade80; }
+
+    /* ─── PRESS ─── */
+    #press { background: var(--deep); }
+    .press-intro { max-width: 620px; margin-bottom: 3rem; }
+    .press-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+    .press-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .2s, transform .15s;
+      text-decoration: none; color: inherit;
+    }
+    .press-card:hover { border-color: rgba(240,192,64,.3); transform: translateY(-3px); }
+    .press-card-img {
+      width: 100%; height: 180px; object-fit: cover; display: block;
+      background: rgba(255,255,255,.04);
+    }
+    .press-card-img-placeholder {
+      width: 100%; height: 120px;
+      background: linear-gradient(135deg, rgba(240,192,64,.06), rgba(12,18,32,1));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .press-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; gap: .45rem; }
+    .press-source {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .press-source-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .press-headline {
+      font-weight: 700; font-size: .98rem; line-height: 1.45; color: var(--text);
+    }
+    .press-excerpt {
+      font-size: .83rem; color: var(--muted); line-height: 1.65; flex: 1;
+    }
+    .press-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: .8rem; padding-top: .8rem;
+      border-top: 1px solid var(--border);
+      font-size: .75rem; color: var(--muted);
+    }
+    .press-footer .read-more {
+      color: var(--gold); font-weight: 600; font-size: .75rem;
+    }
+    /* social card variant */
+    .press-card.social { border-color: rgba(100,160,255,.15); }
+    .press-card.social:hover { border-color: rgba(100,160,255,.4); }
+    .press-card.social .press-source { color: #60a5fa; }
+    .press-card.social .press-source-dot { background: #60a5fa; }
+
     /* ─── REVEAL ─── */
     .r { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
     .r.d1 { transition-delay: .12s; }
@@ -329,6 +407,7 @@
     <li><a href="#story">Story</a></li>
     <li><a href="#videos">Donald's Message</a></li>
     <li><a href="#charity">Donate</a></li>
+    <li><a href="#press">Press</a></li>
     <li><a href="#buy">Buy $FRED</a></li>
   </ul>
   <a class="nav-donate" href="https://www.gofundme.com/f/rebuilding-donalds-home-after-the-fire" target="_blank" rel="noopener">❤️ Help Donald</a>
@@ -444,20 +523,41 @@
   <div class="wrap" style="text-align:center;">
     <div class="tag r">Every Fee Goes to Donald</div>
     <h2 class="r">Let's Get Donald<br>His House Back</h2>
-    <p class="lead-text r" style="margin:0 auto;">100% of $FRED trading fees go directly toward helping Donald VanWormer recover from the fire. Not a promise — a mechanism. Every swap you make moves money toward his GoFundMe.</p>
+    <p class="lead-text r" style="margin:0 auto 2.5rem;">100% of $FRED trading fees go directly toward helping Donald VanWormer recover from the fire. Not a promise — a mechanism. Every swap you make moves money toward his GoFundMe.</p>
+
+    <!-- FEES RAISED COUNTER -->
+    <div class="raised-box r">
+      <div class="raised-label">💰 Total Fees Raised for Donald</div>
+      <div class="raised-amount" id="raised-display"><span id="raised-num">$0</span></div>
+      <div class="raised-sub">and counting — <strong>100% goes to Donald's rebuild</strong></div>
+    </div>
 
     <div class="charity-card r">
       <div class="icon">🏠</div>
       <h3>Rebuilding Donald's Home</h3>
       <p>Donald lost everything in the fire that took Fred. The $FRED token exists so that every trade, every holder, every chart pump translates into real money helping a real man start over. Hold $FRED. Share the GoFundMe. Tell someone Fred's story.</p>
-      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="progress-meta">
-        <span>Growing daily</span>
-        <strong>Goal: Donald's home</strong>
+        <span id="progress-label">Growing daily</span>
+        <strong>Goal: $50,000</strong>
       </div>
       <a class="donate-btn" href="https://www.gofundme.com/f/rebuilding-donalds-home-after-the-fire" target="_blank" rel="noopener">
         ❤️ Donate on GoFundMe
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS & COVERAGE -->
+<section id="press">
+  <div class="wrap">
+    <div class="press-intro">
+      <div class="tag r">In the News</div>
+      <h2 class="r">Fred's Story Is<br>Going Viral</h2>
+      <p class="lead-text r">Major outlets are covering Fred and Donald's story. Every article, every post, every share keeps the mission alive.</p>
+    </div>
+    <div class="press-grid" id="press-grid">
+      <!-- Cards injected by JS below — add new items to PRESS_ITEMS array -->
     </div>
   </div>
 </section>
@@ -517,6 +617,62 @@
 </footer>
 
 <script>
+  // ─────────────────────────────────────────────
+  //  UPDATE THIS to reflect the latest fees raised
+  // ─────────────────────────────────────────────
+  const FEES_RAISED_USD = 6000;   // <-- update this number (USD)
+  const REBUILD_GOAL_USD = 50000; // goal for progress bar
+
+  // ─────────────────────────────────────────────
+  //  PRESS & SOCIAL — add new items here
+  //  type: 'news' | 'social'
+  //  source colours are hex
+  // ─────────────────────────────────────────────
+  const PRESS_ITEMS = [
+    {
+      type: 'news',
+      source: 'New York Post',
+      sourceColor: '#e8232a',
+      emoji: '📰',
+      headline: 'Cat wakes owner before dying in Oregon house fire, saving the man\'s life',
+      excerpt: 'A 9-month-old cat named Fred G. Sanford woke his owner Donald VanWormer seconds before flames engulfed their Tillamook, Oregon home — then didn\'t make it out himself.',
+      date: 'Feb 2026',
+      url: 'https://nypost.com',
+    },
+    {
+      type: 'news',
+      source: 'GoFundMe',
+      sourceColor: '#02a95c',
+      emoji: '🏠',
+      headline: 'Rebuilding Donald\'s Home After the Fire',
+      excerpt: 'Donald VanWormer lost his home and his beloved cat Fred in a devastating house fire. The community is rallying to help him rebuild.',
+      date: 'Feb 2026',
+      url: 'https://www.gofundme.com/f/rebuilding-donalds-home-after-the-fire',
+    },
+    {
+      type: 'social',
+      source: 'X / Twitter',
+      sourceColor: '#60a5fa',
+      emoji: '🐦',
+      headline: '$FRED community raises fees for Donald — 100% of every swap goes to rebuild his home',
+      excerpt: '"This is what crypto is supposed to do. Real money, real impact, real story. Holding $FRED for Donald and Fred." — @fredsolana community',
+      date: 'Mar 2026',
+      url: 'https://x.com/i/communities/2030619551868559544',
+    },
+    // ── Add more items below this line ──
+    // {
+    //   type: 'news' or 'social',
+    //   source: 'Source Name',
+    //   sourceColor: '#hexcolor',
+    //   emoji: '📰',
+    //   headline: 'Article headline here',
+    //   excerpt: 'Short excerpt or summary.',
+    //   date: 'Mar 2026',
+    //   url: 'https://link-to-article.com',
+    // },
+  ];
+
+  // ─── Copy CA ───
   function copyCA() {
     navigator.clipboard.writeText('BQ8vREnZj8RsYJixBRSKZTCav4KsUCEzC2biGEyapump').then(() => {
       document.querySelectorAll('.copy-btn').forEach(b => {
@@ -526,11 +682,82 @@
     });
   }
 
-  // Scroll reveal
+  // ─── Fees Raised Counter ───
+  function animateCounter(el, target, prefix, suffix, duration) {
+    const start = performance.now();
+    const fmt = n => prefix + n.toLocaleString('en-US') + suffix;
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(ease * target));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initCounter() {
+    const el = document.getElementById('raised-num');
+    const fill = document.getElementById('progress-fill');
+    const lbl = document.getElementById('progress-label');
+    if (!el) return;
+
+    const pct = Math.min((FEES_RAISED_USD / REBUILD_GOAL_USD) * 100, 100);
+
+    // Animate number
+    animateCounter(el, FEES_RAISED_USD, '$', '', 2000);
+
+    // Animate progress bar
+    if (fill) {
+      fill.style.transition = 'width 2s ease-out';
+      setTimeout(() => fill.style.width = pct.toFixed(1) + '%', 300);
+    }
+    if (lbl) lbl.textContent = '$' + FEES_RAISED_USD.toLocaleString('en-US') + ' raised';
+  }
+
+  // Trigger counter when section scrolls into view
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { initCounter(); counterObserver.disconnect(); }
+    });
+  }, { threshold: 0.25 });
+  const raisedBox = document.querySelector('.raised-box');
+  if (raisedBox) counterObserver.observe(raisedBox);
+
+  // ─── Render Press Grid ───
+  function renderPress() {
+    const grid = document.getElementById('press-grid');
+    if (!grid) return;
+    grid.innerHTML = PRESS_ITEMS.map((item, i) => `
+      <a class="press-card ${item.type === 'social' ? 'social' : ''} r${i === 1 ? ' d1' : i === 2 ? ' d2' : ''}"
+         href="${item.url}" target="_blank" rel="noopener">
+        <div class="press-card-img-placeholder">${item.emoji}</div>
+        <div class="press-body">
+          <div class="press-source">
+            <span class="press-source-dot" style="background:${item.sourceColor}"></span>
+            <span style="color:${item.sourceColor}">${item.source}</span>
+            ${item.type === 'social' ? '<span class="badge" style="background:rgba(96,165,250,.2);color:#60a5fa;">Social</span>' : ''}
+          </div>
+          <div class="press-headline">${item.headline}</div>
+          <div class="press-excerpt">${item.excerpt}</div>
+          <div class="press-footer">
+            <span>${item.date}</span>
+            <span class="read-more">${item.type === 'social' ? 'View Post →' : 'Read Article →'}</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
+
+    // Re-observe new .r elements
+    grid.querySelectorAll('.r').forEach(el => io.observe(el));
+  }
+
+  // ─── Scroll Reveal ───
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+  renderPress();
 </script>
 </body>
 </html>
